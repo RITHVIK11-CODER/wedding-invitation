@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #fffaf2;
+  --cream: #f6ecdb;
+  --cream-soft: #fbf3e6;
+  --burgundy: #6b1d33;
+  --burgundy-deep: #431120;
+  --burgundy-ink: #4d172b;
+  --gold: #b4853b;
+  --gold-light: #dfbe78;
+  --gold-border: #d9c091;
+
+  font-family: "Noto Sans Telugu", "Cormorant Garamond", Georgia, serif;
+  color: var(--burgundy-ink);
+  background: var(--ivory);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background-color: var(--ivory);
+  color: var(--burgundy-ink);
+}
+
+::selection {
+  background: #6b1d33;
+  color: #fffaf2;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #6b1d33;
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.font-display {
+  font-family: "Playfair Display", "Cormorant Garamond", "Noto Sans Telugu", serif;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", "Noto Sans Telugu", serif;
+}
+
+.royal-card {
+  background: linear-gradient(180deg, rgba(255, 252, 246, 0.96) 0%, rgba(248, 238, 221, 0.9) 100%);
+  border: 1px solid rgba(180, 133, 59, 0.35);
+  box-shadow: 0 20px 50px -24px rgba(67, 17, 32, 0.22);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(120deg, #8e6422 0%, #c89b4b 45%, #7f571c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 40px), 108vh, 0) rotate(var(--petal-spin, 260deg));
+    opacity: 0;
+  }
+}
+
+@keyframes golden-mote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.2);
+    opacity: 0.58;
+  }
+}
+
+.animate-petal-fall {
+  animation: petal-fall var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-golden-mote {
+  animation: golden-mote var(--mote-duration, 6s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-petal-fall,
+  .animate-golden-mote {
+    display: none !important;
+  }
+}
