@@ -1,4 +1,5 @@
 export const weddingData = {
+  websiteUrl: "https://pilli-wedding-invitation.vercel.app/",
   bride: {
     en: "Nikhila",
     te: "చి.ల.సౌ. నిఖిల",
@@ -51,31 +52,27 @@ export const weddingData = {
   ],
   events: [
     {
-      id: "haldi",
-      date: null,
-      time: null,
-      endTime: null,
-      status: "tba",
-    },
-    {
       id: "mehendi",
-      date: null,
+      date: "2026-12-18",
       time: null,
       endTime: null,
-      status: "tba",
+      allDay: true,
+      status: "confirmed",
     },
     {
-      id: "sangeet",
-      date: null,
+      id: "haldi",
+      date: "2026-12-19",
       time: null,
       endTime: null,
-      status: "tba",
+      allDay: true,
+      status: "confirmed",
     },
     {
       id: "wedding",
       date: "2026-12-20",
       time: "03:45",
       endTime: "06:45",
+      allDay: false,
       status: "confirmed",
     },
   ],

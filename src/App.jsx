@@ -5,10 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "./hooks/useLanguage";
 import IntroScreen from "./components/IntroScreen";
-import Navbar from "./components/Navbar";
+import LanguageToggle from "./components/LanguageToggle";
 import Petals from "./components/Petals";
 import Countdown from "./components/Countdown";
 import Hero from "./sections/Hero";
+import SpecialBlessings from "./sections/SpecialBlessings";
 import CoupleGallery from "./sections/CoupleGallery";
 import WeddingDetails from "./sections/WeddingDetails";
 import EventsTimeline from "./sections/EventsTimeline";
@@ -66,7 +67,7 @@ export default function App() {
     }
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -64 });
+      lenisRef.current.scrollTo(target);
       return;
     }
 
@@ -99,19 +100,21 @@ export default function App() {
         {opened && (
           <>
             <Petals />
-            <Navbar
-              language={language}
-              setLanguage={setLanguage}
-              t={t}
-              onNavigate={scrollToSection}
-            />
+
+            <div className="fixed right-4 top-4 z-40">
+              <LanguageToggle
+                language={language}
+                setLanguage={setLanguage}
+                compact
+              />
+            </div>
 
             <main className="relative z-10 overflow-x-clip">
               <Hero
-                language={language}
                 t={t}
                 onExplore={() => scrollToSection("details")}
               />
+              <SpecialBlessings />
               <Countdown t={t} />
               <CoupleGallery language={language} t={t} />
               <WeddingDetails language={language} t={t} />

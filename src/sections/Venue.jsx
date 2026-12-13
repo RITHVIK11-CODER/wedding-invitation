@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ExternalLink, MapPin, Navigation } from "lucide-react";
+import { ExternalLink, MapPin } from "lucide-react";
 import { weddingData } from "../data/weddingData";
 import OrnamentalDivider from "../components/OrnamentalDivider";
 import WhatsAppShare from "../components/WhatsAppShare";
@@ -47,11 +47,6 @@ export default function Venue({ t }) {
 
               <p className="mt-3 text-base sm:text-lg text-[#5c2734] leading-relaxed">
                 {t.venueAddress}
-              </p>
-
-              <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#b4853b]/35 bg-[#fffaf2] px-4 py-1.5 text-xs sm:text-sm text-[#7a5019]">
-                <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{t.venueHighlight}</span>
               </p>
             </div>
 

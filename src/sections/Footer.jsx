@@ -1,30 +1,19 @@
 import { ArrowUp } from "lucide-react";
 import OrnamentalDivider from "../components/OrnamentalDivider";
-import WhatsAppShare from "../components/WhatsAppShare";
 
 export default function Footer({ t, onBackToTop }) {
   return (
-    <footer className="border-t border-[#b4853b]/30 bg-[#431120] px-4 py-12 text-center text-[#fffaf2]">
+    <footer className="border-t border-[#b4853b]/30 bg-[#431120] px-4 py-10 text-center text-[#fffaf2]">
       <div className="mx-auto max-w-4xl">
         <p className="text-xs font-medium tracking-[0.26em] uppercase text-[#dfbe78]">
           {t.brandTitle}
         </p>
 
-        <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#fffaf2]">
-          {t.footerLine}
-        </h2>
+        <OrnamentalDivider light className="my-4" />
 
-        <p className="mt-2 text-sm text-[#f3dfba]/90">
-          {t.dateValue} • {t.timeValue}
-        </p>
+        <p className="text-sm text-[#f3dfba]/90">{t.footerBlessing}</p>
 
-        <OrnamentalDivider light className="my-5" />
-
-        <p className="text-sm text-[#f3dfba]/85">{t.footerBlessing}</p>
-
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <WhatsAppShare t={t} compact />
-
+        <div className="mt-5 flex justify-center">
           <button
             type="button"
             onClick={onBackToTop}

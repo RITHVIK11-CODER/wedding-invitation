@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { CalendarPlus, Check, Clock, Music, Sparkles, Sun } from "lucide-react";
+import { CalendarPlus, Check, Clock, Sparkles, Sun } from "lucide-react";
 import { weddingData } from "../data/weddingData";
-import { downloadEventICS, hasConfirmedSchedule } from "../utils/calendar";
+import { downloadEventICS } from "../utils/calendar";
 import OrnamentalDivider from "../components/OrnamentalDivider";
 
 const EVENT_ICONS = {
-  haldi: Sun,
   mehendi: Sparkles,
-  sangeet: Music,
+  haldi: Sun,
   wedding: CalendarPlus,
 };
 
@@ -16,18 +15,18 @@ export default function EventsTimeline({ language, t }) {
   const [downloadedId, setDownloadedId] = useState(null);
 
   const handleEventCalendar = (eventItem, localized) => {
-    if (!hasConfirmedSchedule(eventItem)) {
-      return;
-    }
-
     const ok = downloadEventICS({
       id: `pilli-${eventItem.id}`,
       filename: `pilli-${eventItem.id}`,
-      title: `${localized.name} — ${t.brideShort} & ${t.groomShort}`,
+      title:
+        language === "te"
+          ? `${localized.name} — ${t.brideShort} & ${t.groomShort}`
+          : `${localized.name} — ${t.brideShort} & ${t.groomShort}`,
       description: localized.description,
       date: eventItem.date,
       time: eventItem.time,
       endTime: eventItem.endTime,
+      allDay: eventItem.allDay,
     });
 
     if (ok) {
@@ -37,7 +36,7 @@ export default function EventsTimeline({ language, t }) {
   };
 
   return (
-    <section id="events" className="scroll-mt-20 px-4 py-16 sm:py-22 bg-[#fffaf2]">
+    <section id="events" className="px-4 py-16 sm:py-22 bg-[#fffaf2]">
       <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -69,7 +68,7 @@ export default function EventsTimeline({ language, t }) {
             {weddingData.events.map((eventItem, index) => {
               const Icon = EVENT_ICONS[eventItem.id] || Sparkles;
               const localized = t.eventItems[eventItem.id];
-              const confirmed = hasConfirmedSchedule(eventItem);
+              const isMainCeremony = eventItem.id === "wedding";
               const isLeft = index % 2 === 0;
               const isDownloaded = downloadedId === eventItem.id;
 
@@ -97,22 +96,20 @@ export default function EventsTimeline({ language, t }) {
                       <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-[#8e6422]">
                         <Icon className="h-4 w-4 md:hidden" aria-hidden="true" />
                         <span>
-                          {confirmed ? t.mainCeremonyLabel : t.preWeddingLabel}
+                          {isMainCeremony
+                            ? t.mainCeremonyLabel
+                            : t.preWeddingLabel}
                         </span>
                       </span>
 
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          confirmed
+                          isMainCeremony
                             ? "bg-[#6b1d33] text-[#fffaf2]"
                             : "border border-[#b4853b]/35 bg-[#f7ecdb] text-[#7c5319]"
                         }`}
                       >
-                        {confirmed
-                          ? language === "te"
-                            ? `${t.dateValue}`
-                            : "20 Dec 2026"
-                          : t.tbaBadge}
+                        {localized.badge}
                       </span>
                     </div>
 
@@ -126,44 +123,29 @@ export default function EventsTimeline({ language, t }) {
 
                     <div className="mt-4 flex items-center gap-2 text-sm font-medium text-[#5c2734]">
                       <Clock className="h-4 w-4 text-[#8e6422] shrink-0" aria-hidden="true" />
-                      <span>
-                        {confirmed
-                          ? `${t.dateValue} • ${t.timeValue}`
-                          : t.tbaText}
-                      </span>
+                      <span>{localized.dateDisplay}</span>
                     </div>
 
                     <div className="mt-5 pt-4 border-t border-[#b4853b]/20">
-                      {confirmed ? (
-                        <button
-                          type="button"
-                          onClick={() => handleEventCalendar(eventItem, localized)}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#6b1d33] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#fffaf2] transition-colors hover:bg-[#561527] cursor-pointer"
-                        >
-                          {isDownloaded ? (
-                            <>
-                              <Check className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
-                              <span>{t.calendarAddedNotice}</span>
-                            </>
-                          ) : (
-                            <>
-                              <CalendarPlus className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
-                              <span>{t.calendar}</span>
-                            </>
-                          )}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled
-                          aria-disabled="true"
-                          title={t.calendarTbaNotice}
-                          className="inline-flex items-center gap-2 rounded-full border border-[#b4853b]/30 bg-[#f6ecdb]/70 px-4 py-2 text-xs text-[#7c5c4a] opacity-80 cursor-not-allowed"
-                        >
-                          <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{t.calendarTbaNotice}</span>
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleEventCalendar(eventItem, localized)}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#6b1d33] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#fffaf2] transition-colors hover:bg-[#561527] cursor-pointer"
+                      >
+                        {isDownloaded ? (
+                          <>
+                            <Check className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
+                            <span>{t.calendarAddedNotice}</span>
+                          </>
+                        ) : (
+                          <>
+                            <CalendarPlus className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
+                            <span>
+                              {eventItem.allDay ? t.calendarAllDay : t.calendar}
+                            </span>
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
                 </motion.div>

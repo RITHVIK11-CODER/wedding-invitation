@@ -1,18 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CalendarPlus, Check, ChevronDown } from "lucide-react";
-import { weddingData } from "../data/weddingData";
-import { downloadEventICS } from "../utils/calendar";
+import { ChevronDown } from "lucide-react";
 import OrnamentalDivider from "../components/OrnamentalDivider";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero({ language, t, onExplore }) {
+export default function Hero({ t, onExplore }) {
   const sectionRef = useRef(null);
   const auraRef = useRef(null);
-  const [downloaded, setDownloaded] = useState(false);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -39,31 +36,11 @@ export default function Hero({ language, t, onExplore }) {
     return () => ctx.revert();
   }, []);
 
-  const handleAddWeddingCalendar = () => {
-    const ok = downloadEventICS({
-      id: "wedding",
-      filename: "pilli-wedding-nikhila-ajay",
-      title:
-        language === "te"
-          ? "పిల్లి వారి పెళ్లి పిలుపు — నిఖిల & అజయ్ కుమార్ యాదవ్ వివాహం"
-          : "Nikhila & Ajay Kumar Yadav Wedding Muhurtham",
-      description: t.invitationMessage,
-      date: weddingData.wedding.date,
-      time: weddingData.wedding.time,
-      endTime: weddingData.wedding.endTime,
-    });
-
-    if (ok) {
-      setDownloaded(true);
-      setTimeout(() => setDownloaded(false), 3000);
-    }
-  };
-
   return (
     <section
       id="hero"
       ref={sectionRef}
-      className="relative scroll-mt-20 flex min-h-[88vh] items-center justify-center overflow-hidden px-4 py-16 sm:py-24 text-center"
+      className="relative flex min-h-[86vh] items-center justify-center overflow-hidden px-4 py-16 sm:py-24 text-center"
       style={{
         background:
           "radial-gradient(circle at 50% 24%, #fffdf8 0%, #faf0de 52%, #f4e4cb 100%)",
@@ -146,49 +123,16 @@ export default function Hero({ language, t, onExplore }) {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.32 }}
-          className="mt-7 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-2xl border border-[#b4853b]/40 bg-[#fffcf6]/90 px-6 py-3 text-sm sm:text-base font-medium text-[#4d172b] shadow-sm"
+          transition={{ duration: 0.8, delay: 0.34 }}
+          className="mt-8 flex justify-center"
         >
-          <span>{t.dateValue}</span>
-          <span className="text-[#b4853b]" aria-hidden="true">
-            ✦
-          </span>
-          <span>
-            {t.timeLabel}: {t.timeValue}
-          </span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5"
-        >
-          <button
-            type="button"
-            onClick={handleAddWeddingCalendar}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#6b1d33] px-7 py-3.5 text-sm sm:text-base font-medium text-[#fffaf2] shadow-[0_12px_28px_-10px_rgba(107,29,51,0.55)] transition-all hover:bg-[#561527] cursor-pointer"
-          >
-            {downloaded ? (
-              <>
-                <Check className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
-                <span>{t.calendarAddedNotice}</span>
-              </>
-            ) : (
-              <>
-                <CalendarPlus className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
-                <span>{t.calendar}</span>
-              </>
-            )}
-          </button>
-
           <button
             type="button"
             onClick={onExplore}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#b4853b]/50 bg-[#fffcf6]/85 px-7 py-3.5 text-sm sm:text-base font-medium text-[#4d172b] transition-colors hover:bg-[#f4e5cd] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6b1d33] px-7 py-3.5 text-sm sm:text-base font-medium text-[#fffaf2] shadow-[0_12px_28px_-10px_rgba(107,29,51,0.55)] transition-colors hover:bg-[#561527] cursor-pointer"
           >
             <span>{t.scrollToDetails}</span>
-            <ChevronDown className="h-4 w-4 text-[#8e6422]" aria-hidden="true" />
+            <ChevronDown className="h-4 w-4 text-[#dfbe78]" aria-hidden="true" />
           </button>
         </motion.div>
       </div>
